@@ -43,10 +43,12 @@ function App() {
     });
 
     openingTl.addLabel('p1')
+      .fromTo('.intro-tag', { opacity: 0, y: -30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 1.5, ease: 'power2.out' }, 'p1')
       .fromTo('.intro-char', { opacity: 0, y: 100 }, { opacity: 1, y: 0, stagger: 0.05, duration: 1.5, ease: 'back.out(1.7)' }, 'p1')
       .fromTo('.intro-sub', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1.5, ease: 'power2.out' }, 'p1+=0.5')
       .to('.trail-container', { opacity: 1, pointerEvents: 'auto', duration: 1.5 }, 'p1')
       .addLabel('p2', '+=0.5') // Wait a tiny beat before exiting
+      .to('.intro-tag', { y: -30, opacity: 0, scale: 0.8, duration: 1.5, ease: 'power3.in' }, 'p2')
       .to('.intro-char', { y: -100, opacity: 0, scale: 2, stagger: 0.05, duration: 1.5, ease: 'power3.in' }, 'p2')
       .to('.intro-sub', { y: -50, opacity: 0, scale: 1.5, duration: 1.5, ease: 'power3.in' }, 'p2')
       .to('.trail-container', { opacity: 0, pointerEvents: 'none', scale: 0.8, duration: 1.5, ease: 'power3.in' }, 'p2')
@@ -291,6 +293,19 @@ That’s all 🙂` }
         </div>
 
         <div className="giant-text-container" style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', zIndex: 30, textAlign: 'center', pointerEvents: 'none', width: '90vw' }}>
+          <span className="intro-tag" style={{ 
+            fontFamily: "'Plus Jakarta Sans', 'Outfit', sans-serif",
+            fontSize: "clamp(0.9rem, 2vw, 1.4rem)",
+            fontWeight: 800,
+            letterSpacing: "8px",
+            textTransform: "uppercase",
+            color: "#e5c158",
+            marginBottom: "1.2rem",
+            display: "block",
+            textShadow: "0 0 20px rgba(229, 193, 88, 0.4)"
+          }}>
+            A CINEMATIC JOURNEY
+          </span>
           <h1 className="giant-text" style={{ position: 'relative', top: 'auto', left: 'auto', transform: 'none', whiteSpace: 'normal', margin: 0 }}>
             {"DIFFERENT YEARS,".split('').map((char, index) => (
               <span key={`l1- ${index}`} className="intro-char" style={{ display: 'inline-block' }}>
